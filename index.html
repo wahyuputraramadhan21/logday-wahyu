@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LogConnect - Wahyu</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+    <!-- Flatpickr -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark">
+  <div id="loginOverlay" class="login-page">
+  <div class="login-card">
+    <div class="login-header">
+      <div><img src="fv.png" alt="" class="login-logo"></div>
+      <h1>Tumbuh Lebih Baik</h1>
+      <p>Silakan masuk untuk melanjutkan</p>
+    </div>
+
+    <div class="login-form">
+      <div class="form-group">
+        <label>Halooo</label>
+        <select id="userSelect">
+          <!-- <option value="">Pilih Nama Anda</option> -->
+          <option value="Wahyu">Wahyu</option>
+        </select>
+      </div>
+
+      <!-- <div class="form-group">
+        <label>KODE UNIK</label>
+        <input type="password" id="loginCode" placeholder="Masukkan kode unik">
+      </div> -->
+
+      <button id="loginBtn" class="btn-login">MASUK</button>
+      <p id="loginError" class="error-msg"></p>
+    </div>
+  </div>
+</div>
+
+<div id="loadingScreen" class="loading-overlay" style="display: none;">
+  <div class="spinner"></div>
+  <p>3 detik sajo ...</p>
+</div>
+
+<div id="mainContent" style="display: none;">
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="favicon.png" alt="">
+    </div>
+
+    <span id="userDisplay" style="margin-left: 10px; font-size: 14px; color: white; font-weight: bold;"></span>
+  </header>
+
+    <!-- FILTER -->
+    <section class="filter">
+    <label class="filter-label">Pilih Rentang Tanggal</label>
+    <input
+        type="text"
+        id="dateRange"
+        placeholder="Klik untuk pilih tanggal"
+        readonly
+    />
+    </section>
+
+  <!-- FILTER KATEGORI -->
+  <section class="card">
+      <div class="category-filter">
+          <button class="category-btn active" data-category="SEMUA">Semua</button>
+          <button class="category-btn" data-category="KULTUR PERJUANGAN">Kultur Perjuangan</button>
+          <button class="category-btn" data-category="AKAL">Akal</button>
+          <button class="category-btn" data-category="KEBERANIAN">Keberanian</button>
+          <button class="category-btn" data-category="MANAJEMEN ENERGI">Manajemen Energi</button>
+      </div>
+  </section>
+
+  <!-- TUGAS HARIAN -->
+  <section class="card">
+    <h3>Komitmen Harian</h3>
+
+    <div class="table-wrapper">
+      <table id="dailyTable">
+        <thead>
+          <tr id="dateHeader">
+            <th class="sticky">Nama Tugas</th>
+            <!-- tanggal akan di-generate JS -->
+          </tr>
+        </thead>
+        <tbody id="dailyBody">
+          <!-- data tugas -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+<section class="card">
+  <h3>Komitmen Mingguan</h3>
+
+  <div class="table-wrapper">
+    <table class="weekly-grid">
+      <thead>
+        <tr id="weeklyHeader">
+          <th class="sticky">Nama Tugas</th>
+        </tr>
+      </thead>
+      <tbody id="weeklyBody"></tbody>
+    </table>
+  </div>
+</section>
+
+
+<section class="card" id="historySection">
+  <h3>Riwayat Progres</h3>
+  <div id="historyContent" class="history-list">
+    <p class="muted">Pilih nama untuk melihat riwayat.</p>
+  </div>
+</section>
+
+
+
+  <button class="primary-btn" id="submitBtn">
+    Update Progress
+  </button>
+
+  <div class="modal-overlay" id="nameModal">
+  <div class="modal">
+    <h4>👤 Pilih Nama Dulu</h4>
+    <p>
+      Supaya progres tercatat rapi,
+      silakan pilih nama pengurus terlebih dahulu.
+    </p>
+    <button id="closeModal">Oke, pilih nama</button>
+  </div>
+</div>
+
+</div>
+
+<div id="updateLoading" class="modal-overlay" style="display: none; z-index: 9999;">
+  <div class="modal" style="text-align: center;">
+    <div class="spinner" style="width: 40px; height: 40px; margin: 0 auto 15px auto;"></div>
+    <h4 id="loadingText" style="margin: 0; color: white;">Sedang Memproses...</h4>
+    <p id="loadingSubtext" class="muted" style="font-size: 14px; margin-top: 10px;">Mohon tunggu sebentar.</p>
+  </div>
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
+
+
